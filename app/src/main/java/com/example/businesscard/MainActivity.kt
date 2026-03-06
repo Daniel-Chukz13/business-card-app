@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
@@ -19,17 +20,19 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.foundation.BorderStroke
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            // Optional: wrap in MaterialTheme for consistent styling
             MaterialTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
-                    color = Color(0xFFEAEAEA)
+                    color = Color(0xFFF2F2F2)
                 ) {
                     ProfileCard()
                 }
@@ -48,7 +51,7 @@ fun ProfileCard() {
         verticalArrangement = Arrangement.Center
     ) {
 
-        // Profile image from drawable
+
         Image(
             painter = painterResource(id = R.drawable.file_0000000081707246985bdc572dbb0a88),
             contentDescription = "Daniel Emeka Profile Picture",
@@ -59,14 +62,12 @@ fun ProfileCard() {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Name
         Text(
             text = "Daniel Emeka",
             fontSize = 32.sp,
             fontWeight = FontWeight.Bold
         )
 
-        // Title
         Text(
             text = "Mobile Developer",
             fontSize = 18.sp,
@@ -75,22 +76,29 @@ fun ProfileCard() {
 
         Spacer(modifier = Modifier.height(40.dp))
 
-        // Contact information
-        ContactItem("Phone: 09074144189")
-        ContactItem("WhatsApp No: 09074144189")
-        ContactItem("Email: danielchukz53@gmail.com")
+        ContactItem("\uD83D\uDCDEPhone: 09074144189")
+        ContactItem("\uD83D\uDCACWhatsApp No: 09074144189")
+        ContactItem("✉Email: danielchukz53@gmail.com")
     }
 }
 
 @Composable
 fun ContactItem(info: String) {
-    Row(
-        modifier = Modifier.padding(vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically
+
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 6.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = Color(0xFFF2F2F2)
+        ),
+        border = BorderStroke(1.dp, Color.Black)
     ) {
+
         Text(
             text = info,
-            fontSize = 18.sp
+            fontSize = 18.sp,
+            modifier = Modifier.padding(12.dp)
         )
     }
 }
